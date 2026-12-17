@@ -23,9 +23,33 @@ Shixu is a local task planner for macOS. Create tasks inside projects and see th
 
 </details>
 
-## Build and run
+## Installation
 
-Install Apple's Command Line Tools with `xcode-select --install` if needed. From the repository root, run the following commands. No third-party packages are required.
+Both options require an Apple Silicon Mac (M series) running macOS 14 or later.
+
+### Option 1 — Download the app
+
+1. Open **Releases** on this repository’s GitHub page and select the latest stable release.
+2. Under **Assets**, download the ZIP named like `Shixu-1.0.0-arm64.zip`. **Source code (zip)** contains the source files for option 2. If no app ZIP is available, use option 2.
+3. Double-click the ZIP in Finder and drag `时序.app` into **Applications**.
+4. Open **Applications** and double-click **时序**. No developer tools are required.
+
+### If macOS blocks the first launch
+
+The app uses an ad hoc signature and has not been notarized by Apple. If macOS says it cannot verify the developer or check the app for malicious software, **only proceed if you trust the source and are confident the app has not been altered**.
+
+1. Dismiss the alert after trying to open **时序**.
+2. Go to **Apple menu  → System Settings → Privacy & Security**. Scroll down to **Security**.
+3. Find the message for **时序** and click **Open Anyway**. Authenticate if prompted, then confirm **Open**.
+
+If the button is missing, try opening the app once more and check again. On a managed Mac, contact your administrator. **Stop if macOS reports damage, malware or a risk of harm to your Mac.** Do not override those warnings or disable Gatekeeper. See [Apple’s guide to opening apps safely](https://support.apple.com/en-us/102445).
+
+### Option 2 — Build from source
+
+1. On the GitHub repository page, choose **Code → Download ZIP** and extract the archive, or clone the repository with Git.
+2. If you need Apple’s Command Line Tools, run `xcode-select --install` in Terminal and finish the installation.
+3. In Terminal, type `cd ` (including the space), drag the extracted project folder into the window and press Return. Check that the folder contains `Sources/` and `scripts/`.
+4. Run these commands from that folder.
 
 ```sh
 ./scripts/test.sh
@@ -33,7 +57,7 @@ Install Apple's Command Line Tools with `xcode-select --install` if needed. From
 open build/时序.app
 ```
 
-The build produces an ad-hoc signed app, a ZIP and a SHA-256 checksum in `build/`. Downloaded binaries are not notarized and may be blocked by macOS. Building locally is recommended.
+No third-party packages are required. To keep the app in **Applications**, quit it and drag `build/时序.app` there. The `build/` folder also contains the ZIP and its SHA-256 checksum.
 
 ## Data and reminders
 
