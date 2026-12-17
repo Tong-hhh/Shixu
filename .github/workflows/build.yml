@@ -1,0 +1,26 @@
+name: macOS build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: swiftc --version
+      - run: ./scripts/test.sh
+      - run: ./scripts/build.sh
+      - name: Verify archive
+        working-directory: build
+        run: |
+          shasum -a 256 -c *.sha256
+          ditto -x -k Shixu-*.zip "$RUNNER_TEMP/unpacked"
+          codesign --verify --strict "$RUNNER_TEMP/unpacked/时序.app"
