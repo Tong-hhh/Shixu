@@ -10,7 +10,8 @@ struct Screenshots {
     let task = store.data.jobs[4]
     try render(Home(s: store).frame(width: 1040, height: 760), "today")
     try render(
-      SchedulePanel(initial: task.start, includeTime: true) { _ in }.background(.white), "calendar")
+      SchedulePanel(initial: task.start ?? Date(), includeTime: true, forTask: true) { _ in }
+        .background(.white), "calendar")
   }
   @MainActor static func render<V: View>(_ view: V, _ name: String) throws {
     let host = NSHostingView(

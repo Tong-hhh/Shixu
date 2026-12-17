@@ -22,8 +22,11 @@ codesign --force --sign - "$tmp/时序.app"
 codesign --verify --strict "$tmp/时序.app"
 ditto "$tmp/时序.app" build/时序.app
 codesign --verify --strict build/时序.app
-version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)
+version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/时序.app/Contents/Info.plist)
 archive="build/Shixu-$version-arm64.zip"
 ditto -c -k --keepParent --norsrc build/时序.app "$archive"
+ditto -x -k "$archive" "$tmp/unpacked"
+diff -r build/时序.app "$tmp/unpacked/时序.app"
+codesign --verify --strict "$tmp/unpacked/时序.app"
 (cd build && shasum -a 256 "${archive##*/}") > "$archive.sha256"
 echo "Built build/时序.app and $archive"

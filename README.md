@@ -16,6 +16,12 @@ Shixu is a local task planner for macOS. Create tasks inside projects and see th
 
 **查找当天空档** suggests the first available slot between 09:00 and 21:00, in 15-minute increments. Only unfinished fixed tasks reserve time. Review the suggestion before saving. Flexible tasks count toward the workload and use 00:00, 06:00, 12:00 or 18:00 as the start for reminders.
 
+Open **长期项目** and press **⌘N** to save a long-term project with just a name. Choose **指定月份** to add a year and month. Click a project to change or clear the month. These projects stay in a separate list outside the daily schedule.
+
+Select **不设时间** to save a task without a date or time. Find it later under **未排期**. For multiple times on the same or different days, choose **具体时间** and click **添加时间**. Each time reserves the specified duration and can trigger a reminder. The task counts once toward progress. Checking it off at any time completes the entire task and cancels future reminders.
+
+Under **只选时段**, click **添加时段** to add another time period. Choose a date and period for each row. Periods can be on the same day or different days. Each can trigger a reminder. Confirming completion once completes the whole task.
+
 <details>
 <summary>Calendar and time picker</summary>
 
@@ -57,7 +63,7 @@ If the button is missing, try opening the app once more and check again. On a ma
 open build/时序.app
 ```
 
-No third-party packages are required. To keep the app in **Applications**, quit it and drag `build/时序.app` there. The `build/` folder also contains the ZIP and its SHA-256 checksum.
+Run `build/时序.app` directly. The build script packages this app in the release ZIP, extracts it, compares all files and verifies the signature. Cleaning `build/` removes the app. Task data is stored separately.
 
 ## Data and reminders
 
