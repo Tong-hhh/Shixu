@@ -33,6 +33,8 @@ struct Home: View {
   @State var job: Job?
   @State var project: Project?
   @State var clear = false
+  @State private var showHistory = false
+  @State private var showSnapshots = false
   @State var follow = true
   var b: Board { s.data }
   var selected: Project? { b.projects.first { page == .project($0.id) } }
@@ -162,6 +164,18 @@ struct Home: View {
           }
         }
       }
+      Button {
+        showHistory = true
+      } label: {
+        Label("操作日志", systemImage: "clock.arrow.circlepath")
+          .padding(.horizontal, 11).padding(.vertical, 8)
+      }.foregroundStyle(green)
+      Button {
+        showSnapshots = true
+      } label: {
+        Label("备份快照", systemImage: s.backupError.isEmpty ? "externaldrive" : "exclamationmark.triangle")
+          .padding(.horizontal, 11).padding(.vertical, 8)
+      }.foregroundStyle(s.backupError.isEmpty ? green : Color.orange)
       if b.jobs.contains(where: { $0.sample }) || b.projects.contains(where: { $0.sample }) {
         Button {
           clear = true
@@ -367,6 +381,10 @@ struct Home: View {
           now = t
         }
       #endif
+      .sheet(isPresented: $showSnapshots) {
+        SnapshotsView(store: s) { go(Date()) }
+      }
+      .sheet(isPresented: $showHistory) { HistoryView(store: s) }
       .sheet(item: $job) { j in
         JobEditor(s: s, j: j) { saved in
           s.put(saved)
@@ -393,7 +411,7 @@ struct Home: View {
           var x = b
           x.jobs.removeAll { $0.sample }
           x.projects.removeAll { p in p.sample && !x.jobs.contains { $0.project == p.id } }
-          s.save(x)
+          s.save(x, action: "清除示例数据")
           go(now)
         }
       } message: {
@@ -409,23 +427,23 @@ struct Home: View {
 struct JobRow: View {
   let textSize: CGFloat
   var j: Job { entry.job }
-  let entry: Entry, p: Project?, now: Date, edit: () -> Void, save: (Job) -> Void
+  let entry: Entry, p: Project?, now: Date, edit: () -> Void, save: (Job, String?) -> Void
   @State var hover = false
   @State private var confirmCompletion = false
   @State private var moveConflict = false
 
-  func move(to date: Date) {
+  func move(to date: Date, action: String) {
     guard let updated = entry.moved(to: date) else {
       moveConflict = true
       return
     }
-    save(updated)
+    save(updated, action)
   }
 
   func setDone(_ done: Bool) {
     var updated = j
     updated.done = done
-    save(updated)
+    save(updated, nil)
   }
 
   var active: Bool {
@@ -500,7 +518,7 @@ struct JobRow: View {
               let next = Date(
                 timeIntervalSince1970: floor(max(Date(), start).timeIntervalSince1970 / 60) * 60
                   + 900)
-              move(to: next)
+              move(to: next, action: "延后 15 分钟")
             }
           }
           Button("移到明天") {
@@ -508,7 +526,7 @@ struct JobRow: View {
               bySettingHour: cal.component(.hour, from: start),
               minute: cal.component(.minute, from: start), second: 0, of: day(Date(), 1))
             {
-              move(to: next)
+              move(to: next, action: "移到明天")
             }
           }
         }

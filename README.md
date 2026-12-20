@@ -67,7 +67,10 @@ Run `build/时序.app` directly. The build script packages this app in the relea
 
 ## Data and reminders
 
-- Tasks and notes are stored as plain JSON in `~/Library/Application Support/Shixu/tasks.json`. Quit the app before copying or restoring this file. There is no cloud sync or automatic backup.
+- Tasks and notes are stored as plain JSON in `~/Library/Application Support/Shixu/tasks.json`. Quit the app before copying or restoring this file. There is no cloud sync.
+- Open 备份快照 in the sidebar for manual snapshots or choose off, every save, every 5 or 15 minutes, hourly (default), or daily. The app checks at startup and while running. After the first snapshot, automatic backups skip unchanged schedules.
+- The adjacent `Snapshots/` directory stores projects, tasks, notes and reminder settings as plain JSON. The latest 100 automatic snapshots are kept. Manual and pre-restore snapshots remain until deleted. Preview a schedule before restoring. The app backs up the current schedule before replacing it, retaining the live activity log and backup preference.
+- Open 操作日志 at the bottom of the sidebar to search by task, project, action, or date (such as `12-19`). The task file keeps the latest 500 changes locally, including deleted task names and schedules. Note edits are logged without their contents. Clearing the log removes all entries and preserves tasks and projects.
 - On first launch, **清除示例数据** removes the example tasks and empty sample projects. The screenshots above use only examples.
 - Allow notifications in System Settings to receive reminders. Shixu queues the next 60 reminders on launch, after saves and when the running app detects a new day.
 - Moving from the prototype? See the [upgrade notes](CHANGELOG.md).
@@ -77,3 +80,5 @@ Run `build/时序.app` directly. The build script packages this app in the relea
 `Sources/` contains the SwiftUI views and model. App metadata and the icon generator live in `Resources/`. Test cases live in `Tests/`. Run `./scripts/screenshots.sh` in a macOS desktop session to regenerate both previews from an isolated sample store.
 
 Before submitting a change, run the tests and build. Include the macOS version and steps to reproduce any reported issue. Use sample data in screenshots and keep personal task files private.
+
+To publish a release, push a tag matching `CFBundleShortVersionString` in `Resources/Info.plist` with a `v` prefix (for example, `v1.1.0`). GitHub Actions runs the tests, builds the app, verifies the signature and checksum, then creates a release with the ZIP and SHA-256 file. It will not overwrite an existing release.

@@ -241,6 +241,7 @@ struct Entry: Identifiable {
 }
 struct Board: Codable {
   var projects: [Project] = [], jobs: [Job] = []
+  var history: [Activity]?
   func unfinishedCount(in range: Range<Date>? = nil) -> Int {
     jobs.lazy.filter { job in
       guard !job.done else { return false }
@@ -345,6 +346,55 @@ class Alerts: NSObject, UNUserNotificationCenterDelegate {
   let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
     .appendingPathComponent("Shixu/tasks.json")
   var locked = false
+  var archive: SnapshotArchive {
+    SnapshotArchive(directory: file.deletingLastPathComponent().appendingPathComponent("Snapshots"))
+  }
+  private var backupTimer: Timer?
+  private var pendingBackup = true
+  @Published var snapshots: [Snapshot] = []
+  @Published var backupError = ""
+  @Published var frequency = BackupFrequency(rawValue:
+    UserDefaults.standard.object(forKey: "backupFrequency") as? Int ?? 3600) ?? .hourly {
+    didSet {
+      UserDefaults.standard.set(frequency.rawValue, forKey: "backupFrequency")
+      backupError = ""
+      pendingBackup = true
+      checkBackup()
+    }
+  }
+
+  func reloadSnapshots() {
+    do { snapshots = try archive.list() }
+    catch { backupError = error.localizedDescription }
+  }
+
+  func checkBackup() {
+    guard !locked, frequency != .off, pendingBackup else { return }
+    if let last = snapshots.first(where: { $0.kind == .auto }) {
+      let elapsed = -last.date.timeIntervalSinceNow
+      if elapsed >= 0 && elapsed < Double(frequency.rawValue) { return }
+    }
+    do {
+      pendingBackup = try !archive.automatic(data, frequency: frequency)
+      backupError = ""
+      reloadSnapshots()
+    } catch { backupError = "自动备份失败，" + error.localizedDescription }
+  }
+
+  func restore(_ snapshot: Snapshot) -> Bool {
+    guard !locked else { return false }
+    defer { reloadSnapshots() }
+    do {
+      let restored = try archive.prepareRestore(snapshot, current: data)
+      guard persist(restored) else {
+        backupError = error
+        error = ""
+        return false
+      }
+      return true
+    } catch { backupError = "恢复失败，" + error.localizedDescription }
+    return false
+  }
   #if SCREENSHOTS
     init() {
       data = .example()
@@ -362,15 +412,33 @@ class Alerts: NSObject, UNUserNotificationCenterDelegate {
           self.error = "数据读取失败，已停止写入。" + error.localizedDescription
         }
       } else {
-        save(.example())
+        persist(.example())
+      }
+      checkBackup()
+      backupTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] timer in
+        Task { @MainActor in
+          guard let self else { timer.invalidate(); return }
+          self.checkBackup()
+        }
       }
     }
   #endif
   func refresh() { Alerts.shared.sync(data.jobs) { self.error = $0 } }
-  func save(_ b: Board) {
+  func save(_ b: Board, action: String? = nil) {
+    persist(b.recordingChanges(from: data, action: action))
+  }
+
+  func clearHistory() {
+    var board = data
+    board.history = nil
+    persist(board)
+  }
+
+  @discardableResult
+  private func persist(_ b: Board) -> Bool {
     guard !locked else {
       error = "无法写入，请先检查 " + file.path
-      return
+      return false
     }
     do {
       try FileManager.default.createDirectory(
@@ -378,15 +446,21 @@ class Alerts: NSObject, UNUserNotificationCenterDelegate {
       try JSONEncoder().encode(b).write(to: file, options: .atomic)
       data = b
       refresh()
-    } catch { self.error = error.localizedDescription }
+      pendingBackup = true
+      checkBackup()
+      return true
+    } catch {
+      self.error = error.localizedDescription
+      return false
+    }
   }
-  func put(_ j: Job) {
+  func put(_ j: Job, action: String? = nil) {
     var b = data
     if let i = b.jobs.firstIndex(where: { $0.id == j.id }) {
       b.jobs[i] = j
     } else {
       b.jobs.append(j)
     }
-    save(b)
+    save(b, action: action)
   }
 }

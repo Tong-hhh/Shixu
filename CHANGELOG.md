@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.0.0 — Unreleased
+## 1.1.0 — Unreleased
+
+- Plan long-term projects, leave tasks unscheduled and add multiple dates or time slots to a task.
+- Browse the monthly calendar and preserve local time slots when changing time zones.
+- Search recent activity and preview or restore manual and automatic backups.
+- Publish the verified app archive and SHA-256 checksum to GitHub Releases on version tags.
+
+## 1.0.0
 
 First public release candidate for Apple Silicon Macs running macOS 14 or later.
 

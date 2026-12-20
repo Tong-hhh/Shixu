@@ -34,7 +34,92 @@ import Foundation
     print("Cross-zone checks passed in \(cal.timeZone.identifier)")
   }
 
+  static func checkHistory() throws {
+    let empty = try JSONDecoder().decode(Board.self, from: Data(#"{"projects":[],"jobs":[]}"#.utf8))
+    assert(empty.history == nil)
+    let project = Project(name: "学习", hue: 0)
+    let saturday = cal.date(from: DateComponents(year: 2026, month: 12, day: 19, hour: 12))!
+    var job = Job(name: "考试", project: project.id)
+    job.schedulePeriods([saturday, Period.evening.beginning(saturday)])
+    let original = Board(projects: [project], jobs: [job]).recordingChanges(from: empty)
+    assert(original.history?.map(\.action) == ["新建项目", "新建任务"])
+    var changed = original
+    changed.jobs[0] = job.entries[0].moved(to: day(saturday, 1).addingTimeInterval(43200))!
+    let moved = changed.recordingChanges(from: original, action: "移到明天", at: saturday)
+    let log = moved.history!.first!
+    assert(log.subject == "学习 · 考试" && log.action == "移到明天")
+    assert(log.details == ["2026-12-19 周六 下午 → 2026-12-20 周日 下午"])
+    let loaded = try JSONDecoder().decode(Board.self, from: JSONEncoder().encode(moved))
+    assert(loaded.history?.first?.date == saturday)
+    assert(loaded.recordingChanges(from: loaded).history?.count == 3)
+    var done = loaded
+    done.jobs[0].done = true
+    done.jobs[0].note = "private"
+    let completed = done.recordingChanges(from: loaded)
+    assert(completed.history?.first?.action == "完成任务")
+    assert(!completed.history!.first!.details.joined().contains("private"))
+    var renamed = completed
+    renamed.projects[0].name = "复习"
+    let updated = renamed.recordingChanges(from: completed)
+    assert(updated.history?.first?.action == "编辑项目")
+    assert(updated.history?[1].subject == "学习 · 考试")
+    var full = updated
+    full.history = Array(repeating: log, count: Activity.limit)
+    let removed = empty.recordingChanges(from: full)
+    assert(removed.history?.count == Activity.limit)
+    assert(removed.history?[1].action == "删除任务")
+    assert(removed.history?[1].details.first?.contains("周六 晚上") == true)
+  }
+
+  static func checkSnapshots() throws {
+    let temp = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: temp) }
+    let archive = SnapshotArchive(directory: temp)
+    let now = Date(timeIntervalSince1970: 1_800_000_000)
+    let project = Project(name: "学习", hue: 2)
+    var job = Job(name: "考试", project: project.id, note: "复习")
+    job.schedulePeriods([now, day(now, 1)])
+    let board = Board(projects: [project], jobs: [job]).recordingChanges(from: Board())
+    try archive.automatic(board, frequency: .off, at: now)
+    var items = try archive.list()
+    assert(items.isEmpty)
+    try archive.automatic(board, frequency: .fiveMinutes, at: now)
+    var changed = board
+    changed.jobs[0].name = "期末考试"
+    let early = try archive.automatic(changed, frequency: .fiveMinutes, at: now.addingTimeInterval(299))
+    assert(!early)
+    items = try archive.list()
+    assert(items.count == 1)
+    let due = try archive.automatic(changed, frequency: .fiveMinutes, at: now.addingTimeInterval(300))
+    assert(due)
+    try archive.automatic(changed, frequency: .fiveMinutes, at: now.addingTimeInterval(600))
+    items = try archive.list()
+    assert(items.count == 2)
+    let manual = try archive.write(board, kind: .manual, at: now)
+    let preview = try manual.read()
+    assert(preview.history == nil && preview.jobs.first?.times == job.times)
+    let restored = try archive.prepareRestore(manual, current: changed)
+    assert(restored.jobs.first?.name == "考试" && restored.jobs.first?.note == "复习")
+    assert(restored.history?.first?.action == "恢复快照" && restored.history?.count == 3)
+    for i in 0...SnapshotArchive.limit {
+      changed.jobs[0].name = String(i)
+      try archive.automatic(changed, frequency: .onSave, at: now.addingTimeInterval(Double(700 + i)))
+    }
+    items = try archive.list()
+    assert(items.filter { $0.kind == .auto }.count == SnapshotArchive.limit)
+    assert(items.contains(manual))
+    let safety = try items.first { $0.kind == .safety }!.read()
+    assert(safety.jobs.first?.name == "期末考试")
+    try Data("invalid".utf8).write(to: manual.url)
+    do {
+      _ = try archive.prepareRestore(manual, current: changed)
+      assertionFailure("Corrupt snapshot accepted")
+    } catch is DecodingError {}
+  }
+
   static func main() throws {
+    try checkHistory()
+    if CommandLine.arguments.count == 1 { try checkSnapshots() }
     if CommandLine.arguments.count == 3 {
       try checkTimeZone(
         CommandLine.arguments[1], file: URL(fileURLWithPath: CommandLine.arguments[2]))
