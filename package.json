@@ -1,0 +1,31 @@
+{
+  "name": "shixu",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tauri": "tauri",
+    "test": "node --test tests/unit/*.test.js",
+    "test:ui": "node tests/e2e/ui.mjs",
+    "format": "prettier --write src tests vite.config.js",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.8.0",
+    "lucide-vue-next": "^0.545.0",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.6.0",
+    "typescript": "5.9",
+    "vite": "^7.1.0",
+    "vue-tsc": "^3.4.4"
+  }
+}

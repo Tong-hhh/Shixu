@@ -1,0 +1,215 @@
+.catch,
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+}
+.menu,
+.sheet {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow:
+    0 16px 50px #14292530,
+    0 0 0 1px #14292515;
+  padding: 20px 24px;
+}
+.menu {
+  position: absolute;
+  width: 166px;
+  padding: 6px;
+  border-radius: 9px;
+}
+.menu button {
+  padding: 8px;
+  width: 100%;
+  justify-content: start;
+  border-radius: 6px;
+}
+.veil {
+  background: #12312c29;
+  display: grid;
+  place-items: center;
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 94vh;
+  max-width: 94vw;
+  overflow: auto;
+  user-select: text;
+}
+.sheet header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.sheet strong,
+.calendar header {
+  font-size: 20px;
+}
+.sheet footer {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 14px;
+}
+.confirm {
+  width: 410px;
+  overflow-wrap: anywhere;
+}
+.confirm strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.editor {
+  width: 570px;
+}
+.editor form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+  padding: 2px;
+}
+.editor input,
+textarea,
+.sheet select {
+  background: #f4f7f6;
+  border: 1px solid #dbe6e2;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.editor select {
+  max-width: 100%;
+}
+.name {
+  font-size: 19px;
+  font-weight: 500;
+}
+textarea {
+  resize: vertical;
+  min-height: 65px;
+}
+.field {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  align-items: center;
+}
+.field > span {
+  color: var(--muted);
+}
+.swatch {
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  color: #fff;
+}
+.timelist {
+  max-height: 144px;
+  overflow: auto;
+}
+.timelist .flex {
+  height: 46px;
+}
+.timelist + button {
+  padding: 6px 0;
+}
+.calendar {
+  gap: 16px;
+}
+.calendar .dates {
+  width: 350px;
+}
+.calendar .dates .flex {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+.dates .grid7 button,
+.wheel button {
+  font-size: 17px;
+  font-weight: 500;
+  height: 37px;
+  border-radius: 8px;
+}
+.dates .grid7 small {
+  margin-bottom: 6px;
+}
+.columns {
+  display: flex;
+  text-align: center;
+  gap: 14px;
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+  margin-left: 6px;
+}
+.wheel {
+  overflow-y: auto;
+  height: 264px;
+  margin-top: 9px;
+  scrollbar-width: none;
+}
+.wheel button {
+  display: block;
+  width: 52px;
+}
+.wheel button:hover {
+  background: var(--pale);
+}
+.calendar header b {
+  font-size: 22px;
+}
+.archive {
+  width: 745px;
+  height: 620px;
+}
+.archive .search input {
+  width: 100%;
+}
+.event {
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.event p,
+.split p {
+  margin: 6px 0;
+}
+.event small {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.split {
+  display: grid;
+  grid-template-columns: 254px 1fr;
+  gap: 18px;
+}
+.split > div {
+  padding: 5px;
+}
+.split button {
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.split h3 {
+  margin: 16px 0;
+}
+.notice {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #953e26;
+  color: white;
+  z-index: 20;
+  border-radius: 9px;
+  padding: 12px 18px;
+  overflow-wrap: anywhere;
+}
+.notice button {
+  color: white;
+  text-decoration: underline;
+}

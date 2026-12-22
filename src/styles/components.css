@@ -1,0 +1,223 @@
+.week {
+  background: #f6f8f7;
+  padding: 6px;
+  border-radius: 16px;
+  gap: 5px;
+}
+.week button {
+  width: 28px;
+  height: 67px;
+  border-radius: 12px;
+}
+.weekday {
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 0 6px;
+}
+.weekday small {
+  font-size: 12px;
+  color: inherit;
+  opacity: 0.85;
+}
+.weekday b {
+  font-size: 19px;
+}
+.weekday i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.weekday.selected i {
+  background: white;
+}
+.summary {
+  font-size: calc(var(--fs) - 2px);
+  color: var(--muted);
+  gap: 12px;
+  padding: 5px 0;
+}
+.summary b {
+  color: var(--ink);
+}
+progress {
+  appearance: none;
+  border: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  width: 110px;
+  height: 8px;
+}
+progress::-webkit-progress-bar {
+  background: #eef0ef;
+}
+progress::-webkit-progress-value {
+  background: #a9adaa;
+  border-radius: 5px;
+}
+.timeline {
+  padding-bottom: 20px;
+  font-size: var(--fs);
+}
+.group {
+  line-height: 1.15;
+  font-size: calc(var(--fs) - 2px);
+  color: var(--muted);
+  font-weight: 600;
+  padding: 10px 0 12px;
+}
+.task {
+  gap: 13px;
+  padding: 0 15px;
+  min-height: calc(26px + var(--fs) * 2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 9px;
+}
+.task:hover {
+  background: #f8faf9;
+}
+.task.done {
+  opacity: 0.6;
+}
+.task.active {
+  background: #eff9f5;
+  border-color: #88bbb2;
+}
+.active .time b {
+  color: var(--green);
+}
+.time {
+  text-align: center;
+  width: 3.2em;
+  font-variant-numeric: tabular-nums;
+}
+.time small {
+  margin-top: 4px;
+  font-size: var(--sm);
+}
+.bar {
+  width: 3px;
+  height: 34px;
+  border-radius: 2px;
+  flex: none;
+}
+.check {
+  border: 1.6px solid #a3b3ae;
+  width: calc(var(--fs) + 2px);
+  aspect-ratio: 1;
+  flex: none;
+  font-size: 13px;
+}
+.check:hover {
+  border-color: var(--green);
+}
+.done .check {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+.details {
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 52px;
+  padding: 9px 0;
+  color: var(--ink);
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+.namepart {
+  font-weight: 500;
+  flex-basis: min(165px, 100%);
+  gap: 8px;
+}
+.namepart svg {
+  color: var(--muted);
+  width: 16px;
+}
+.meta {
+  color: var(--muted);
+  font-size: var(--sm);
+}
+.duration {
+  min-width: 62px;
+  text-align: right;
+}
+.pill {
+  padding: 5px 9px;
+  border-radius: 30px;
+  max-width: 115px;
+}
+.wide {
+  width: 100%;
+  font-size: var(--fs);
+  text-align: left;
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  padding-top: 64px;
+  color: var(--muted);
+  font-size: var(--fs);
+}
+.empty svg {
+  font-size: 34px;
+  color: var(--green);
+}
+.segment {
+  display: flex;
+  background: #edf0ef;
+  border-radius: 8px;
+  padding: 3px;
+}
+.segment button {
+  min-width: 61px;
+  flex: 1;
+  padding: 5px 9px;
+}
+.segment .on {
+  background: white;
+  box-shadow: 0 1px 4px #0002;
+  border-radius: 6px;
+}
+.grid7 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.month {
+  margin-bottom: 18px;
+}
+.month button {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+  text-align: left;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: min(var(--sm), 15px);
+}
+.month span {
+  flex: none;
+  display: block;
+  line-height: 20px;
+}
+.month small {
+  font-size: 13px;
+}
+.month button small {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+}
+.month button {
+  position: relative;
+}

@@ -1,0 +1,175 @@
+.shell {
+  display: flex;
+  height: 100vh;
+  --sm: calc(var(--fs) - 3px);
+}
+.drag {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 25px;
+  top: 0;
+  z-index: 2;
+}
+.shell.mac .brand {
+  margin-top: 6px;
+}
+aside {
+  background: #f3f7f5;
+  width: 220px;
+  padding: 28px 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+  font-size: calc(var(--fs) - 1px);
+}
+.brand {
+  margin: 0 10px 26px;
+  gap: 9px;
+  font-size: 23px;
+  line-height: 32px;
+}
+.logo,
+.check {
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+.logo {
+  background: var(--green);
+  width: 27px;
+  height: 27px;
+  font-size: 17px;
+}
+.logo svg,
+.check svg {
+  stroke-width: 3;
+}
+.font {
+  font-size: 14px;
+  position: relative;
+}
+.font select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+aside > button,
+aside .scroll button {
+  width: 100%;
+  height: 39px;
+  flex: none;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 11px;
+  padding: 0 12px;
+  border-radius: 9px;
+}
+aside button:hover,
+.tile:hover,
+.menu button:hover,
+.week button:hover,
+.grid7 button:hover,
+.split button:hover {
+  background: #e6f1ec;
+}
+aside .scroll button {
+  margin-bottom: 3px;
+}
+aside small {
+  font-size: calc(var(--fs) - 4px);
+}
+.chosen,
+.chosen:hover {
+  background: #d9eee7;
+  color: var(--green);
+  font-weight: 600;
+}
+.chosen small {
+  color: inherit;
+}
+aside hr {
+  margin: 16px 0;
+  border-color: #cdd7d3;
+}
+.projectTitle {
+  margin: 0 11px;
+  height: 29px;
+  color: var(--muted);
+}
+.projectTitle button {
+  padding: 4px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  display: inline-block;
+  border-radius: 50%;
+  margin: 0 4.5px;
+}
+.clear {
+  font-size: 14px;
+  color: var(--muted);
+}
+main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 26px 34px 0;
+  background: #fff;
+}
+.toolbar {
+  gap: 12px;
+  font-size: 14px;
+}
+.toolbar > *:not(h1, .grow) {
+  flex: none;
+}
+.tile,
+.primary,
+footer button,
+header button,
+.search {
+  border-radius: 9px;
+  min-height: 36px;
+  padding: 0 13px;
+  background: var(--pale);
+  font-weight: 500;
+}
+.primary,
+.selected,
+.selected:hover,
+.week .selected:hover,
+.grid7 .selected:hover,
+footer button.primary {
+  background: var(--green);
+  color: white;
+}
+.primary:hover,
+footer .primary:hover {
+  background: #106455;
+  color: white;
+}
+.search {
+  background: #f5f7f6;
+  color: var(--muted);
+  gap: 6px;
+  padding: 0 9px;
+}
+.search input {
+  padding: 4px 0;
+  flex: 1;
+  color: var(--ink);
+  outline: none;
+}
+.toolbar .search {
+  width: 135px;
+  font-size: 13px;
+}

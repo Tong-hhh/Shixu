@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.1.0 — Unreleased
+## 1.2.0
+
+- Split the shared client into typed Vue components, Pinia stores, domain logic, and native storage and notification modules. Consolidate tests under `tests/`.
+- Share a Tauri, Rust and Vue desktop client across Windows x64 and Apple Silicon.
+- Keep the Swift JSON format, migration backup, timeline, scheduling, snapshots and activity log.
+- Build both desktop packages and run shared UI and data compatibility tests.
+
+## 1.1.0
 
 - Plan long-term projects, leave tasks unscheduled and add multiple dates or time slots to a task.
 - Browse the monthly calendar and preserve local time slots when changing time zones.

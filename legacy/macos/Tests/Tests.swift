@@ -118,6 +118,15 @@ import Foundation
   }
 
   static func main() throws {
+    let fixture = URL(fileURLWithPath: "../../tests/fixtures/board.json")
+    let sharedBoard = try JSONDecoder().decode(Board.self, from: Data(contentsOf: fixture))
+    assert(sharedBoard.longTermProjects.first?.longTerm?.month == YearMonth(year: 2027, month: 6))
+    assert(sharedBoard.jobs[0].project == sharedBoard.projects[0].id)
+    assert(sharedBoard.jobs[0].times.map { fmt($0, "yyyy-MM-dd HH:mm") }
+      == ["2026-12-17 06:00", "2026-12-18 00:00"])
+    assert(sharedBoard.jobs[1].times.map { Int($0.timeIntervalSince1970) }
+      == [1797469200, 1797476400])
+    assert(sharedBoard.history?.first?.subject == "复习")
     try checkHistory()
     if CommandLine.arguments.count == 1 { try checkSnapshots() }
     if CommandLine.arguments.count == 3 {
