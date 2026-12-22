@@ -1,0 +1,59 @@
+{
+  "projects": [
+    {
+      "id": "9CB48D92-890C-4CCD-9051-803885CB5D3D",
+      "name": "学习",
+      "hue": 2,
+      "sample": false
+    },
+    {
+      "id": "F6369D72-67D6-44F1-BF51-84B0FD13F410",
+      "name": "毕业",
+      "hue": 1,
+      "sample": false,
+      "longTerm": {
+        "month": {
+          "year": 2027,
+          "month": 6
+        }
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "A250E427-C344-4377-A87A-A044ECBD6430",
+      "name": "复习",
+      "project": "9CB48D92-890C-4CCD-9051-803885CB5D3D",
+      "minutes": 45,
+      "lead": 15,
+      "done": false,
+      "note": "跨时区",
+      "sample": false,
+      "start": 819151200.0,
+      "extraStarts": [819216000.0],
+      "period": 6,
+      "periodTimeZoneID": "Asia/Hong_Kong"
+    },
+    {
+      "id": "ABDB2FF2-24BB-4C66-BAAE-95BCEB8CAE8B",
+      "name": "考试",
+      "project": "9CB48D92-890C-4CCD-9051-803885CB5D3D",
+      "minutes": 45,
+      "lead": 15,
+      "done": false,
+      "note": "跨时区",
+      "sample": false,
+      "start": 819162000.0,
+      "extraStarts": [819169200.0]
+    }
+  ],
+  "history": [
+    {
+      "id": "DB4C1051-C80B-4072-BC8D-899CB1E02ECF",
+      "date": 819151200.0,
+      "action": "新建任务",
+      "subject": "复习",
+      "details": ["上午"]
+    }
+  ]
+}
