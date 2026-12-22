@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-26]
+        os: [windows-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -60,7 +60,11 @@ jobs:
       - if: runner.os == 'Windows'
         run: ./scripts/package-windows.ps1
       - if: runner.os == 'macOS'
-        run: bash scripts/ci-check.sh bash scripts/package-macos.sh
+        run: |
+          if [[ "$(uname -m)" == x86_64 ]]; then
+            rustup target add aarch64-apple-darwin
+          fi
+          bash scripts/ci-check.sh bash scripts/package-macos.sh arm64
       - uses: actions/upload-artifact@v7
         with:
           name: shixu-${{ runner.os }}
