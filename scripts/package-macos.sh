@@ -31,7 +31,7 @@ trap 'rm -rf "$tmp"' EXIT
 ditto -x -k "build/$name" "$tmp"
 codesign --verify --strict "$tmp/时序.app"
 binary="$tmp/时序.app/Contents/MacOS/$exe"
-lipo -verify_arch "$arch" "$binary"
+lipo "$binary" -verify_arch "$arch"
 if [[ "$arch" == "$host" ]]; then
   "$binary" --smoke-test
 fi

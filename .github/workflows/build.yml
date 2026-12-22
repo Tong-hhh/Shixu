@@ -39,6 +39,9 @@ jobs:
             src-tauri/target/release/deps
             src-tauri/target/release/build
             src-tauri/target/release/.fingerprint
+            src-tauri/target/aarch64-apple-darwin/release/deps
+            src-tauri/target/aarch64-apple-darwin/release/build
+            src-tauri/target/aarch64-apple-darwin/release/.fingerprint
           key: rust-${{ matrix.os }}-${{ runner.arch }}-${{ hashFiles('src-tauri/Cargo.lock') }}
       - run: npm ci
       - run: npm run typecheck
