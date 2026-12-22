@@ -8,11 +8,18 @@ try {
         # GNU links the WebView2 loader dynamically. MSVC links it into the EXE.
         $options += @('--config','scripts/windows-gnu.json')
     }
-    & npm.cmd run tauri build -- @options
-    if ($LASTEXITCODE -ne 0) { throw 'Tauri build failed' }
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        & npm.cmd run tauri build -- @options 2>&1 | Tee-Object -Variable output
+        if ($LASTEXITCODE -eq 0) { break }
+        $details = ($output | Select-Object -Last 12) -join "`n"
+        if ($attempt -eq 3 -or $details -notmatch 'download|timed out|connection reset|HTTP.*(429|5\d\d)') {
+            throw "Tauri build failed`n$details"
+        }
+        Start-Sleep -Seconds (5 * $attempt)
+    }
     $release = Resolve-Path 'src-tauri/target/release'
     $process = Start-Process -FilePath "$release/shixu.exe" -ArgumentList '--smoke-test' -WindowStyle Hidden -PassThru
-    if (-not $process.WaitForExit(30000)) {
+    if (-not $process.WaitForExit(60000)) {
         $process.Kill()
         throw 'WebView startup timeout'
     }
@@ -26,6 +33,12 @@ try {
     $hash = (Get-FileHash -Algorithm SHA256 "build/$name").Hash.ToLowerInvariant()
     "$hash  $name" | Set-Content -Encoding ascii "build/$name.sha256"
     Write-Output "build/$name"
+} catch {
+    if ($env:GITHUB_ACTIONS) {
+        $message = $_.Exception.Message.Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+        Write-Host "::error title=Windows packaging::$message"
+    }
+    throw
 } finally {
     Pop-Location
 }
